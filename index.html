@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alboré Vino Rosé</title>
+<meta name="description" content="Alboré Vino Rosé: elaborado con uva Red Globe por estudiantes de Ingeniería Industrial de la UPAO, Trujillo, Perú.">
+<style>
+  :root {
+    --cream: #f8f1e8;
+    --paper: #fffaf4;
+    --ink: #2b1419;
+    --muted: #6e585c;
+    --line: #e9dacd;
+    --wine: #7a1631;
+    --wine-dark: #561021;
+    --rose: #e7a3a6;
+    --rose-soft: #f6dfdd;
+    --gold: #b98d3f;
+    --radius: 16px;
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; margin: 0 0 .45em; color: var(--wine); }
+  h2 { font-size: clamp(2rem, 4.2vw, 3rem); }
+  h3 { font-size: 1.55rem; }
+  p { margin: 0 0 1em; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  .kicker { color: var(--gold); text-transform: uppercase; letter-spacing: .16em; font-size: .78rem; font-weight: 700; margin-bottom: 10px; }
+  .lead { color: var(--muted); font-size: 1.1rem; max-width: 60ch; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+  .btn-wine { background: var(--wine); color: #fff; }
+  .btn-wine:hover { background: var(--wine-dark); }
+  .btn-ghost { color: var(--wine); box-shadow: inset 0 0 0 1.5px var(--wine); background: transparent; }
+  .btn:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  /* Nav */
+  nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--cream) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 22px; height: 70px; }
+  .brand { display: flex; flex-direction: column; align-items: center; line-height: 1; font-family: var(--serif); font-size: 1.55rem; font-weight: 700; color: var(--wine); text-decoration: none; letter-spacing: .12em; margin-right: auto; }
+  .brand .sun { width: 60px; height: 28px; color: var(--gold); margin-bottom: -3px; }
+  nav a.link { color: var(--muted); text-decoration: none; font-size: .95rem; }
+  nav a.link:hover { color: var(--wine); }
+  nav .btn { padding: 9px 18px; font-size: .92rem; }
+  @media (max-width: 760px) { nav a.link { display: none; } }
+
+  /* Hero */
+  .hero { padding: 64px 0 80px; }
+  .hero .wrap { display: grid; gap: 48px; align-items: center; grid-template-columns: 1fr; }
+  @media (min-width: 860px) { .hero .wrap { grid-template-columns: 1.25fr .75fr; } }
+  .hero h1 { font-size: clamp(2.3rem, 5vw, 3.9rem); font-weight: 500; }
+  .hero .lead { font-size: 1.12rem; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero-img { position: relative; justify-self: center; width: min(100%, 320px); padding: 26px; }
+  .hero-img::before { content: ""; position: absolute; inset: 0; border: 1px solid var(--gold); border-radius: 200px 200px 10px 10px; opacity: .55; }
+  .hero-img img { position: relative; border-radius: 4px; box-shadow: 0 22px 40px -24px rgba(86,16,33,.45); }
+  .seal { position: absolute; right: -10px; top: 40px; background: var(--wine); color: #fff; border-radius: 50%; width: 84px; height: 84px; display: grid; place-items: center; text-align: center; font-family: var(--serif); font-size: .85rem; line-height: 1.15; letter-spacing: .03em; box-shadow: 0 10px 25px -12px rgba(0,0,0,.45); }
+  .hero-meta { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 6px 0; color: var(--muted); font-size: .92rem; }
+  .hero-meta li + li::before { content: "·"; color: var(--gold); margin: 0 12px; }
+  .hero-meta a { color: var(--wine); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold); }
+  @media (max-width: 859px) { .hero-meta { justify-content: center; } }
+  @media (max-width: 859px) { .hero { text-align: center; } .hero .lead { margin-inline: auto; } .hero .actions { justify-content: center; } }
+
+  /* Strip of facts */
+  .facts { background: var(--wine); color: #fff; }
+  .facts .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; padding: 26px 22px; text-align: center; }
+  .facts strong { display: block; font-family: var(--serif); font-size: 2rem; line-height: 1; color: var(--rose-soft); }
+  .facts span { font-size: .85rem; opacity: .85; }
+
+  section { padding: 84px 0; }
+
+  /* Historia */
+  .story .wrap { display: grid; gap: 40px; align-items: center; grid-template-columns: 1fr; }
+  @media (min-width: 860px) { .story .wrap { grid-template-columns: 1fr 1fr; } }
+  .story img { border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+
+  /* Proceso */
+  .process { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .steps { margin-top: 48px; display: grid; gap: 72px; }
+  .step { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 860px) {
+    .step { grid-template-columns: 1fr 1.15fr; }
+    .step:nth-child(even) .step-text { order: 2; }
+  }
+  .step-num { font-family: var(--serif); font-size: 4rem; line-height: .9; color: var(--rose); }
+  .step-text ul { padding-left: 20px; color: var(--muted); margin: 0; }
+  .step-text li { margin-bottom: 4px; }
+  .data { display: inline-block; margin-top: 14px; background: var(--rose-soft); color: var(--wine-dark); padding: 6px 12px; border-radius: 8px; font-size: .9rem; font-weight: 600; }
+  .data { margin-right: 6px; }
+  .gallery { display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); }
+  .gallery.three { grid-template-columns: repeat(3, 1fr); }
+  .gallery button { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 12px; overflow: hidden; }
+  .gallery img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .4s; }
+  .gallery .wide { grid-column: span 2; }
+  .gallery .wide img { aspect-ratio: 16 / 10; }
+  .gallery button:hover img { transform: scale(1.04); }
+
+  /* Momento de marca entre pasos */
+  .brand-band { margin: 8px 0; padding: 38px 32px; border-radius: var(--radius); background: linear-gradient(120deg, var(--wine), #9b2c4a); color: #fff; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+  .brand-band p { font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.25; margin: 0; max-width: 34ch; }
+  .brand-band .btn { background: #fff; color: var(--wine); }
+
+  /* El vino */
+  .wine .wrap { display: grid; gap: 44px; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 860px) { .wine .wrap { grid-template-columns: .85fr 1.15fr; } }
+  .wine .label { border-radius: 6px; box-shadow: 0 24px 50px -24px rgba(86,16,33,.4); }
+  .sheet { display: grid; gap: 0; margin-top: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .sheet div { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 14px 20px; border-top: 1px solid var(--line); }
+  .sheet div:first-child { border-top: 0; }
+  .sheet dt { font-weight: 700; color: var(--wine); }
+  .sheet dd { margin: 0; color: var(--muted); }
+  @media (max-width: 520px) { .sheet div { grid-template-columns: 1fr; gap: 2px; } }
+  .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+  .note { background: var(--rose-soft); border-radius: 12px; padding: 16px; }
+  .note b { display: block; color: var(--wine); font-family: var(--serif); font-size: 1.25rem; }
+  .note span { font-size: .9rem; color: var(--wine-dark); }
+  @media (max-width: 600px) { .notes { grid-template-columns: 1fr; } }
+
+  .nutri-wrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+  .nutri { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+  .nutri th, .nutri td { padding: 10px 14px; text-align: right; border-top: 1px solid var(--line); white-space: nowrap; }
+  .nutri th { border-top: 0; color: var(--wine); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+  .nutri th:first-child, .nutri td:first-child { text-align: left; }
+  .nutri td.sub { padding-left: 28px; color: var(--muted); }
+  .fine-dark { font-size: .82rem; color: var(--muted); margin-top: 10px; }
+
+  .scale { border-top: 1px solid var(--line); }
+  .scale-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 32px; margin: 32px 0 8px; }
+  .scale-grid div { border-top: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); padding: 18px 0; }
+  .scale-grid strong { display: block; font-family: var(--serif); font-size: 2.4rem; font-weight: 500; color: var(--wine); line-height: 1.1; }
+  .scale-grid span { color: var(--muted); font-size: .92rem; }
+
+  /* Maridaje */
+  .pairing { background: var(--paper); border-top: 1px solid var(--line); }
+  .dishes { display: grid; gap: 0 48px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin-top: 36px; }
+  .dish { padding: 24px 0; border-top: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); }
+  .dish .course { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  .dish h3 { font-size: 1.5rem; font-weight: 500; margin: 6px 0 6px; }
+  .dish p { color: var(--muted); font-size: .95rem; margin: 0; }
+  .serve { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .serve div { flex: 1 1 200px; border-left: 3px solid var(--gold); padding: 4px 0 4px 14px; }
+  .serve b { display: block; color: var(--wine); }
+  .serve span { color: var(--muted); font-size: .93rem; }
+
+  /* Comprar */
+  .buy { background: var(--wine); color: #fff; }
+  .buy h2, .buy .kicker { color: #fff; }
+  .buy .kicker { color: var(--rose); }
+  .buy .wrap { display: grid; gap: 44px; grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 860px) { .buy .wrap { grid-template-columns: 1fr 1fr; } }
+  .buy .lead { color: rgba(255,255,255,.82); }
+  .buy img { border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  .order { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 26px; margin-top: 22px; }
+  .order .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .price { font-family: var(--serif); font-size: 2.2rem; color: var(--wine); font-weight: 700; line-height: 1; }
+  .price small { font-family: system-ui, sans-serif; font-size: .85rem; color: var(--muted); font-weight: 400; }
+  .qty { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; }
+  .qty button { width: 42px; height: 42px; border: 0; background: none; font-size: 1.3rem; color: var(--wine); cursor: pointer; border-radius: 50%; }
+  .qty output { min-width: 34px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .total { margin: 18px 0; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-weight: 600; }
+  .order .btn { width: 100%; justify-content: center; }
+  .fine { font-size: .82rem; color: var(--muted); margin: 12px 0 0; }
+
+  footer { background: var(--wine-dark); color: rgba(255,255,255,.75); padding: 40px 0; font-size: .9rem; }
+  footer .warn { font-family: var(--serif); font-size: 1.35rem; color: #fff; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 10px; }
+
+  /* Visor de fotos */
+  dialog.viewer { border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 92vh; }
+  dialog.viewer::backdrop { background: rgba(20,6,10,.85); }
+  dialog.viewer img { max-width: 92vw; max-height: 86vh; border-radius: 10px; }
+  dialog.viewer p { color: #fff; text-align: center; margin: 10px 0 0; }
+  dialog.viewer .close { position: fixed; top: 16px; right: 20px; background: #fff; border: 0; border-radius: 50%; width: 40px; height: 40px; font-size: 1.3rem; cursor: pointer; }
+
+  /* Mayoría de edad */
+  .gate { position: fixed; inset: 0; z-index: 50; background: rgba(43,20,25,.92); display: grid; place-items: center; padding: 20px; }
+  .gate[hidden] { display: none; }
+  .gate .box { background: var(--cream); border-radius: var(--radius); padding: 36px 30px; max-width: 420px; text-align: center; }
+  .gate .box .actions { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+
+  .reveal { transition: transform .7s ease; }
+  .js-anim .reveal:not(.in) { transform: translateY(18px); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <div class="box">
+    <h2 id="gateTitle" style="font-size:2rem">Bienvenido a Alboré</h2>
+    <p>Esta página trata sobre una bebida alcohólica. ¿Eres mayor de 18 años?</p>
+    <div class="actions">
+      <button class="btn btn-wine" id="gateYes">Sí, soy mayor de edad</button>
+      <a class="btn btn-ghost" href="https://www.google.com">No</a>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Alboré, inicio">
+      <svg class="sun" viewBox="0 0 64 30" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <line x1="32" y1="21" x2="32" y2="3"/>
+          <line x1="32" y1="21" x2="26.4" y2="4.1"/><line x1="32" y1="21" x2="37.6" y2="4.1"/>
+          <line x1="32" y1="21" x2="21.5" y2="6.4"/><line x1="32" y1="21" x2="42.5" y2="6.4"/>
+          <line x1="32" y1="21" x2="17.7" y2="10"/><line x1="32" y1="21" x2="46.3" y2="10"/>
+          <line x1="32" y1="21" x2="15.4" y2="14.5"/><line x1="32" y1="21" x2="48.6" y2="14.5"/>
+        </g>
+        <circle cx="32" cy="21" r="7.5" fill="var(--cream)"/>
+        <path d="M6 24 C 20 18, 30 27, 44 22 S 58 21, 60 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span>ALBORÉ</span>
+    </a>
+    <a class="link" href="#historia">Nosotros</a>
+    <a class="link" href="#proceso">El proceso</a>
+    <a class="link" href="#vino">El vino</a>
+    <a class="link" href="#maridaje">Maridaje</a>
+    <a class="btn btn-wine" href="#comprar">Comprar</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Vino Rosé · Trujillo, Perú</div>
+      <h1>Del racimo a tu copa, hecho a mano</h1>
+      <p class="lead">Alboré es un vino rosado de uva Red Globe, elaborado lote a lote por estudiantes de Ingeniería Industrial de la UPAO. Fresco, frutal y elegante, pensado para las ocasiones que merecen un brindis.</p>
+      <div class="actions">
+        <a class="btn btn-wine" href="#comprar">Reservar mi botella</a>
+        <a class="btn btn-ghost" href="#proceso">Ver cómo lo hicimos</a>
+      </div>
+      <ul class="hero-meta">
+        <li>Uva Red Globe</li><li>Botella de 750 mL</li><li>Pedidos: <a class="wa-link" href="https://wa.me/51952797090" target="_blank" rel="noopener">952 797 090</a></li>
+      </ul>
+    </div>
+    <div class="hero-img">
+      <img src="img/etiqueta-frente.jpg" alt="Etiqueta de Alboré Vino Rosé con un racimo de uvas y viñedos, Trujillo, Perú" width="960" height="1280">    </div>
+  </div>
+</header>
+
+<div class="facts">
+  <div class="wrap">
+    <div><strong>10 kg</strong><span>de uva Red Globe por lote</span></div>
+    <div><strong>2 semanas</strong><span>de fermentación con sus pieles</span></div>
+    <div><strong>16 etapas</strong><span>de elaboración registradas</span></div>
+    <div><strong>4 PCC</strong><span>puntos críticos de control vigilados</span></div>
+    <div><strong>100 %</strong><span>hecho a mano</span></div>
+  </div>
+</div>
+
+<section class="story" id="historia">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Nosotros</div>
+      <h2>Un vino que nació en un laboratorio</h2>
+      <p>Somos 15 estudiantes del Programa de Ingeniería Industrial de la Universidad Privada Antenor Orrego, en Trujillo. Nos propusimos algo concreto: diseñar, controlar y documentar un proceso de producción real, de la materia prima al producto terminado.</p>
+      <p>Cada decisión tiene un dato detrás. Medimos °Brix, pH y acidez en cada etapa y aplicamos buenas prácticas de higiene del Codex Alimentarius. Además, identificamos los puntos críticos de control, de la uva a la botella.</p>
+      <p>Lo que salió de ese laboratorio fue Alboré. El nombre viene del alba, la primera luz del día, como el sol dorado de nuestra etiqueta. Es nuestro primer lote y queremos que lo pruebes.</p>
+    </div>
+    <img class="reveal" src="img/equipo.jpg" alt="El equipo de estudiantes con mandil desgranando uvas alrededor de una mesa" loading="lazy" width="1280" height="960">
+  </div>
+</section>
+
+<section class="process" id="proceso">
+  <div class="wrap">
+    <div class="kicker">El proceso</div>
+    <h2>Así hicimos Alboré, paso a paso</h2>
+    <p class="lead">Cada etapa la registramos con medidas y fotos. Esto es lo que pasa antes de que una botella llegue a tu mesa.</p>
+
+    <div class="steps">
+
+      <article class="step reveal">
+        <div class="step-text">
+          <div class="step-num">01</div>
+          <h3>Recepción y selección de la uva</h3>
+          <p>Partimos de uva <strong>Red Globe</strong>, de piel rojiza, que le da a Alboré su color rosado. Este es nuestro primer punto crítico de control: solo entra uva sana, firme y madura, sin golpes, hongos ni pudrición. Luego se pesan los 10 kg que van al proceso.</p>
+          <span class="data">10 kg de uva por lote</span>
+          <span class="data">PCC 1</span>
+        </div>
+        <div class="gallery three">
+          <button data-cap="Uva Red Globe lista para el proceso"><img src="img/uva-bolsas.jpg" alt="Bolsas de uva Red Globe sobre la mesa del laboratorio" loading="lazy"></button>
+          <button data-cap="Racimos frescos"><img src="img/uva-racimos.jpg" alt="Racimos de uva Red Globe sobre un balde" loading="lazy"></button>
+          <button data-cap="Desgranado a mano"><img src="img/desgranado.jpg" alt="Manos con guantes desgranando uvas en un tazón" loading="lazy"></button>
+        </div>
+      </article>
+
+      <article class="step reveal">
+        <div class="step-text">
+          <div class="step-num">02</div>
+          <h3>Higiene y lavado</h3>
+          <p>Antes de empezar, limpiamos y desinfectamos baldes, coladores y utensilios. Es un punto crítico porque el mosto fermenta dos semanas y después ningún paso puede eliminar una contaminación. Luego lavamos la uva para retirar tierra y polvo, y descartamos los granos deteriorados.</p>
+          <ul>
+            <li>Remojo y agitado suave</li>
+            <li>Escurrido y enjuague repetido</li>
+            <li>Trabajo siempre con guantes y mandil</li>
+          </ul>
+          <span class="data">PCC 2</span>
+        </div>
+        <div class="gallery">
+          <button data-cap="Remojo de la uva"><img src="img/lavado.jpg" alt="Uvas sumergidas en agua dentro de un balde" loading="lazy"></button>
+          <button data-cap="Escurrido en el lavadero"><img src="img/lavado-escurrido.jpg" alt="Balde con uvas inclinado sobre el lavadero para escurrir el agua" loading="lazy"></button>
+        </div>
+      </article>
+
+      <article class="step reveal">
+        <div class="step-text">
+          <div class="step-num">03</div>
+          <h3>Despalillado y estrujado</h3>
+          <p>Separamos los granos del raspón y los rompemos a mano para liberar el jugo. Pulpa, jugo, pieles y semillas forman el <strong>mosto</strong>. El contacto con la piel es lo que lo tiñe de rosa.</p>
+        </div>
+        <div class="gallery">
+          <button data-cap="Estrujado a mano, grano por grano"><img src="img/estrujado-2.jpg" alt="Manos con guantes estrujando uvas Red Globe en una tina" loading="lazy"></button>
+          <button data-cap="Todo el equipo estrujando"><img src="img/estrujado.jpg" alt="Varias manos con guantes estrujando uvas en baldes y tinas" loading="lazy"></button>
+        </div>
+      </article>
+
+      <div class="brand-band reveal">
+        <p>Sin máquinas de por medio: cada botella de Alboré pasó por nuestras manos.</p>
+        <a class="btn" href="#comprar">Quiero probarlo</a>
+      </div>
+
+      <article class="step reveal">
+        <div class="step-text">
+          <div class="step-num">04</div>
+          <h3>Control inicial, mosto e inoculación</h3>
+          <p>Antes de añadir nada, medimos el mosto. Tenía 16 °Brix de azúcar natural, pH 3,50 y una acidez titulable de 0,82 %, que determinamos por titulación con NaOH y fenolftaleína.</p>
+          <p>Con esos datos incorporamos 4 L de agua tratada y 4 kg de azúcar, y mezclamos hasta tener un mosto uniforme. Por último activamos y sembramos la <strong>levadura enológica</strong> <em>Saccharomyces cerevisiae</em>, la que convierte el azúcar en alcohol.</p>
+          <span class="data">16 °Brix · pH 3,50 · acidez 0,82 %</span>
+          <span class="data">4 kg de azúcar · 4 L de agua · 10 g de levadura</span>
+        </div>
+        <div class="gallery three">
+          <button data-cap="Medición del pH del mosto"><img src="img/ph-mosto.jpg" alt="pHmetro midiendo el mosto con pulpa de uva" loading="lazy"></button>
+          <button data-cap="Mezcla del mosto con agua y azúcar"><img src="img/mosto-mezcla.jpg" alt="Mosto rosado removido con una paleta de madera" loading="lazy"></button>
+          <button data-cap="Siembra de la levadura"><img src="img/levadura.jpg" alt="Levadura en polvo cayendo sobre el mosto" loading="lazy"></button>
+        </div>
+      </article>
+
+      <article class="step reveal">
+        <div class="step-text">
+          <div class="step-num">05</div>
+          <h3>Fermentación y maceración: dos semanas</h3>
+          <p>El mosto fermenta durante <strong>dos semanas</strong> en un recipiente cerrado con <strong>trampa de aire</strong>, que deja salir el gas carbónico y no deja entrar oxígeno ni contaminantes. Las pieles y semillas permanecen en contacto con el mosto todo ese tiempo y le ceden el color rosado.</p>
+          <p>Es la etapa más larga y la que le da al vino su alcohol y su color, nuestro tercer punto crítico. El equipo se organizó por turnos para vigilar la temperatura, el burbujeo y el color. Al terminar, el refractómetro marcó 13,2 °Brix y el pH bajó de 3,50 a 3,20.</p>
+          <span class="data">14 días · 13,2 °Brix · pH 3,20</span>
+          <span class="data">PCC 3</span>
+        </div>
+        <div class="gallery three">
+          <button data-cap="Mosto listo para fermentar"><img src="img/mosto-listo.jpg" alt="Balde con mosto y balde con uva estrujada sobre la mesa" loading="lazy"></button>
+          <button data-cap="Fermentador con trampa de aire"><img src="img/fermentacion.jpg" alt="Balde fermentador sellado con tapa verde y trampa de aire" loading="lazy"></button>
+          <button data-cap="Turnos de control del equipo"><img src="img/fermentacion-turnos.jpg" alt="Fermentador con un cartel de turno de control" loading="lazy"></button>
+          <button data-cap="Control de pH junto al fermentador"><img src="img/ph.jpg" alt="pHmetro junto al fermentador con trampa de aire" loading="lazy"></button>
+          <button data-cap="Lectura del refractómetro tras la fermentación"><img src="img/brix-inicial.jpg" alt="Refractómetro digital con la lectura tras la fermentación" loading="lazy"></button>
+          <button data-cap="Seguimiento con refractómetro"><img src="img/brix-seguimiento.jpg" alt="Refractómetro digital marcando 12.9 grados Brix" loading="lazy"></button>
+        </div>
+      </article>
+
+      <article class="step reveal">
+        <div class="step-text">
+          <div class="step-num">06</div>
+          <h3>Colado y clarificación</h3>
+          <p>Terminada la fermentación, colamos el vino para separar pieles y semillas. Después añadimos <strong>bentonita</strong>, una arcilla natural hidratada a 60 °C que agrupa las partículas que enturbian el vino y las lleva al fondo. El vino reposa <strong>una semana</strong> y luego lo trasegamos sin remover los sedimentos.</p>
+          <span class="data">5 g de bentonita · 1 semana de reposo</span>
+          <span class="data">10 L de vino limpio</span>
+        </div>
+        <div class="gallery">
+          <button data-cap="Separación del orujo en tela"><img src="img/prensado.jpg" alt="Manos exprimiendo una tela con orujo sobre un balde de vino" loading="lazy"></button>
+          <button data-cap="Orujo separado y pesado"><img src="img/orujo.jpg" alt="Orujo de uva en un tazón azul sobre una balanza" loading="lazy"></button>
+          <button data-cap="Colado del vino"><img src="img/filtrado.jpg" alt="Vino rosado vertido a través de un colador" loading="lazy"></button>
+          <button data-cap="Trasiego a un recipiente limpio"><img src="img/trasiego.jpg" alt="Vino vertido desde una jarra hacia un balde" loading="lazy"></button>
+        </div>
+      </article>
+
+      <div class="brand-band reveal">
+        <p>Medido, pesado y registrado en cada etapa. Así trabaja un vino hecho por ingenieros.</p>
+        <a class="btn" href="#vino">Conoce el vino</a>
+      </div>
+
+      <article class="step reveal">
+        <div class="step-text">
+          <div class="step-num">07</div>
+          <h3>Ajuste de dulzor</h3>
+          <p>Con el vino ya limpio, calculamos cuánto azúcar hacía falta para pasar de 13,2 a <strong>25 °Brix</strong>: 1,6 kg. Lo disolvimos en parte del mismo vino, lo reincorporamos a través de un colador y agitamos hasta que quedó uniforme.</p>
+          <p>Después volvimos a medir con refractómetro y vinómetro para verificar el producto antes de envasar.</p>
+          <span class="data">+1,6 kg de azúcar · 25 °Brix</span>
+        </div>
+        <div class="gallery three">
+          <button data-cap="1,6 kg de azúcar para el ajuste"><img src="img/azucar.jpg" alt="Azúcar en un recipiente sobre una balanza digital que marca 1.600 kg" loading="lazy"></button>
+          <button data-cap="Lectura tras el ajuste: 25.0 °Brix"><img src="img/brix-25.jpg" alt="Refractómetro digital marcando 25.0 grados Brix" loading="lazy"></button>
+          <button data-cap="Control con vinómetro"><img src="img/alcoholimetro.jpg" alt="Vinómetro de vidrio junto a una jarra con vino" loading="lazy"></button>
+        </div>
+      </article>
+
+      <article class="step reveal">
+        <div class="step-text">
+          <div class="step-num">08</div>
+          <h3>Filtrado, envasado y sellado</h3>
+          <p>Filtramos el vino con tela y lo envasamos en botellas de vidrio de 750 mL, lavadas y desinfectadas, porque la desinfección de botellas es nuestro cuarto punto crítico. Antes de cerrarlas aplicamos un tratamiento térmico en <strong>baño María a 40 °C durante 5 minutos</strong>.</p>
+          <p>Cada botella lleva corcho, una cápsula termocontraíble color burdeos y su etiqueta.</p>
+          <span class="data">40 °C · 5 min</span>
+          <span class="data">PCC 4</span>
+        </div>
+        <div class="gallery three">
+          <button data-cap="Baño María con control de temperatura"><img src="img/bano-maria.jpg" alt="Botellas de vino rosado en una olla con agua y un termómetro digital" loading="lazy"></button>
+          <button data-cap="Encorchado"><img src="img/encorchado.jpg" alt="Mano colocando un corcho en una botella" loading="lazy"></button>
+          <button data-cap="Primer lote de Alboré"><img src="img/botellas.jpg" alt="Botellas de Alboré con corcho sobre la mesa" loading="lazy"></button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="wine" id="vino">
+  <div class="wrap">
+    <img class="label reveal" src="img/etiqueta-detalle.jpg" alt="Contraetiqueta de Alboré con ingredientes, notas de cata y datos del producto" loading="lazy" width="960" height="1280">
+    <div class="reveal">
+      <div class="kicker">El vino</div>
+      <h2>Alboré Vino Rosé</h2>
+      <p class="lead">Un rosado de carácter fresco, equilibrado y agradable. Fácil de beber, ideal para compartir.</p>
+      <div class="notes">
+        <div class="note"><b>Vista</b><span>Rosado intenso y brillante</span></div>
+        <div class="note"><b>Nariz</b><span>Aromas frutales a uva fresca</span></div>
+        <div class="note"><b>Boca</b><span>Equilibrado, acidez ligera, final persistente</span></div>
+      </div>
+      <dl class="sheet">
+        <div><dt>Uva</dt><dd>Red Globe</dd></div>
+        <div><dt>Elaboración</dt><dd>Fermentación alcohólica con maceración de 2 semanas, clarificación con bentonita y ajuste de dulzor</dd></div>
+        <div><dt>Control</dt><dd>°Brix, pH y acidez titulable medidos en laboratorio · 4 puntos críticos de control</dd></div>
+        <div><dt>Envase</dt><dd>Botella bordelesa de vidrio incoloro, que deja ver su color rosado; corcho y cápsula termocontraíble burdeos que garantiza que no ha sido abierta</dd></div>
+        <div><dt>Presentación</dt><dd>Caja de cartón corrugado de 12 botellas con divisores internos</dd></div>
+        <div><dt>Ingredientes</dt><dd>Uva Red Globe, azúcar, agua tratada, levadura enológica (<em>Saccharomyces cerevisiae</em>) y bentonita</dd></div>
+        <div><dt>Grado alcohólico</dt><dd>20 % vol. (lectura de vinómetro tras el ajuste; valor referencial, por confirmar con análisis)</dd></div>
+        <div><dt>Contenido</dt><dd>750 mL</dd></div>
+        <div><dt>Origen</dt><dd>Trujillo, La Libertad, Perú</dd></div>
+      </dl>
+      <h3 style="margin-top:32px">Información nutricional referencial</h3>
+      <div class="nutri-wrap">
+        <table class="nutri">
+          <thead><tr><th>Componente</th><th>100 mL</th><th>Copa 150 mL</th><th>Botella 750 mL</th></tr></thead>
+          <tbody>
+            <tr><td>Energía (kcal)</td><td>71</td><td>107</td><td>534</td></tr>
+            <tr><td>Alcohol (g)</td><td>8,7</td><td>13,0</td><td>65,1</td></tr>
+            <tr><td>Carbohidratos totales (g)</td><td>2,5</td><td>3,8</td><td>18,8</td></tr>
+            <tr><td class="sub">de los cuales, azúcares (g)</td><td>1,5</td><td>2,3</td><td>11,3</td></tr>
+            <tr><td>Proteínas (g)</td><td>0,1</td><td>0,2</td><td>0,8</td></tr>
+            <tr><td>Grasas totales (g)</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>Sodio (mg)</td><td>5</td><td>8</td><td>38</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine-dark">Valores referenciales estimados con los factores de Atwater, para una porción de 150 mL y un contenido de 11 % vol. de alcohol, según el informe del proyecto.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pairing" id="maridaje">
+  <div class="wrap">
+    <div class="kicker">Maridaje</div>
+    <h2>Una mesa a la altura</h2>
+    <p class="lead">Un rosado delicado pide platos con la misma delicadeza: sabores limpios, texturas suaves y fruta fresca.</p>
+    <div class="dishes">
+      <div class="dish reveal"><div class="course">Aperitivo</div><h3>Salmón ahumado</h3><p>Sobre tostadas finas con eneldo. La fruta del vino equilibra el ahumado.</p></div>
+      <div class="dish reveal"><div class="course">Entrada</div><h3>Tartar de atún</h3><p>Fresco y sedoso, acompañado de la acidez ligera de Alboré.</p></div>
+      <div class="dish reveal"><div class="course">Fondo</div><h3>Risotto de langostinos</h3><p>La cremosidad del arroz y el dulzor del marisco realzan su carácter frutal.</p></div>
+      <div class="dish reveal"><div class="course">Fondo</div><h3>Lomo con frutos rojos</h3><p>Una reducción de frutos rojos conversa con los aromas de la uva.</p></div>
+      <div class="dish reveal"><div class="course">Postre</div><h3>Frutos rojos y chocolate blanco</h3><p>Fresas y frambuesas para cerrar la noche con suavidad.</p></div>
+      <div class="dish reveal"><div class="course">Momento</div><h3>Un brindis al atardecer</h3><p>Alboré también se disfruta solo, bien frío, en buena compañía.</p></div>
+    </div>
+    <div class="serve">
+      <div><b>Guárdalo acostado</b><span>En posición horizontal, para mantener húmedo el corcho.</span></div>
+      <div><b>Lugar fresco y sin luz directa</b><span>Con temperatura estable y sin vibraciones.</span></div>
+      <div><b>Déjalo reposar</b><span>Unas semanas en botella antes de abrirlo.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="scale" id="escala">
+  <div class="wrap">
+    <div class="kicker">Lo que viene</div>
+    <h2>Del laboratorio a la planta</h2>
+    <p class="lead">El primer lote probó la receta. Con esos datos diseñamos cómo producir Alboré a escala industrial, con equipos de acero inoxidable, llenado y encorchado automáticos y los mismos controles de °Brix, pH, acidez y grado alcohólico.</p>
+    <div class="scale-grid">
+      <div><strong>300 L</strong><span>de vino al día</span></div>
+      <div><strong>400</strong><span>botellas al día</span></div>
+      <div><strong>10 400</strong><span>botellas al mes</span></div>
+      <div><strong>5</strong><span>personas: 3 operarios, 1 analista de calidad y 1 supervisor</span></div>
+    </div>
+    <p class="fine-dark">Simulación de producción industrial del informe del proyecto. Es una aproximación académica: las cifras están por confirmar en planta.</p>
+  </div>
+</section>
+
+<section class="buy" id="comprar">
+  <div class="wrap">
+    <img class="reveal" src="img/botellas.jpg" alt="Botellas de Alboré listas para la venta" loading="lazy" width="1280" height="960">
+    <div class="reveal">
+      <div class="kicker">Primer lote · Unidades limitadas</div>
+      <h2>Lleva tu Alboré a casa</h2>
+      <p class="lead">De 10 kg de uva obtuvimos 10 L de vino: apenas 13 botellas en este primer lote. Reserva la tuya y coordinamos la entrega en Trujillo.</p>
+      <div class="order">
+        <div class="row">
+          <div class="price" id="price"></div>
+          <div class="qty" role="group" aria-label="Cantidad de botellas">
+            <button type="button" id="minus" aria-label="Quitar una botella">−</button>
+            <output id="qty" aria-live="polite">1</output>
+            <button type="button" id="plus" aria-label="Agregar una botella">+</button>
+          </div>
+        </div>
+        <div class="total"><span>Total</span><span id="total"></span></div>
+        <a class="btn btn-wine" id="orderBtn" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+        <p class="fine">Precio de planta, sin IGV. Con IGV y distribución, la botella llega al público a unos S/ 15.69, en el rango de los rosados de gama económica (S/ 15.50 – S/ 15.90). Venta solo a mayores de 18 años. El pago y la entrega se coordinan por mensaje.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="warn">“Tomar bebidas alcohólicas en exceso es dañino”</div>
+    <p>Pedidos por WhatsApp: <a href="https://wa.me/51952797090" target="_blank" rel="noopener" style="color:#fff">952 797 090</a></p>
+    <p>Alboré Vino Rosé · Elaborado por estudiantes del Programa de Ingeniería Industrial, UPAO · Trujillo, Perú.<br>Prohibida la venta a menores de 18 años.</p>
+  </div>
+</footer>
+
+<dialog class="viewer" id="viewer">
+  <button class="close" aria-label="Cerrar">×</button>
+  <img id="viewerImg" alt="">
+  <p id="viewerCap"></p>
+</dialog>
+
+<script>
+  // ==== Datos de venta: cámbialos aquí ====
+  const CONFIG = {
+    precio: 11.56,           // precio por botella en soles (informe, apartado 8.6)
+    whatsapp: '51952797090'  // número con código de país, sin + ni espacios
+  };
+
+  // Mayoría de edad
+  const gate = document.getElementById('gate');
+  let edadOk = false;
+  try { edadOk = localStorage.getItem('albore-edad') === 'ok'; } catch (e) {}
+  if (!edadOk) gate.hidden = false;
+  document.getElementById('gateYes').addEventListener('click', () => {
+    try { localStorage.setItem('albore-edad', 'ok'); } catch (e) {}
+    gate.hidden = true;
+  });
+
+  // Pedido
+  const soles = (n) => 'S/ ' + n.toFixed(2);
+  let qty = 1;
+  const $ = (id) => document.getElementById(id);
+  $('price').innerHTML = `${soles(CONFIG.precio)} <small>por botella</small>`;
+  function updateOrder() {
+    $('qty').textContent = qty;
+    $('total').textContent = soles(qty * CONFIG.precio);
+    const msg = `Hola, quiero reservar ${qty} botella${qty > 1 ? 's' : ''} de Alboré Vino Rosé (${soles(qty * CONFIG.precio)}).`;
+    $('orderBtn').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  }
+  $('minus').addEventListener('click', () => { qty = Math.max(1, qty - 1); updateOrder(); });
+  $('plus').addEventListener('click', () => { qty = Math.min(24, qty + 1); updateOrder(); });
+  updateOrder();
+
+  // Visor de fotos
+  const viewer = $('viewer');
+  document.querySelectorAll('.gallery button').forEach(b => b.addEventListener('click', () => {
+    const img = b.querySelector('img');
+    $('viewerImg').src = img.src;
+    $('viewerImg').alt = img.alt;
+    $('viewerCap').textContent = b.dataset.cap || '';
+    viewer.showModal();
+  }));
+  viewer.addEventListener('click', (e) => { if (e.target !== $('viewerImg')) viewer.close(); });
+
+  // Aparición al hacer scroll
+  const io = new IntersectionObserver((entries) => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
