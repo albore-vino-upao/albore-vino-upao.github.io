@@ -56,7 +56,7 @@
   .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .hero-img { position: relative; justify-self: center; width: min(100%, 320px); padding: 26px; }
   .hero-img::before { content: ""; position: absolute; inset: 0; border: 1px solid var(--gold); border-radius: 200px 200px 10px 10px; opacity: .55; }
-  .hero-img img { position: relative; border-radius: 4px; box-shadow: 0 22px 40px -24px rgba(86,16,33,.45); }
+  .hero-img img { position: relative; width: auto; max-height: 600px; margin: 0 auto; mix-blend-mode: multiply; }
   .seal { position: absolute; right: -10px; top: 40px; background: var(--wine); color: #fff; border-radius: 50%; width: 84px; height: 84px; display: grid; place-items: center; text-align: center; font-family: var(--serif); font-size: .85rem; line-height: 1.15; letter-spacing: .03em; box-shadow: 0 10px 25px -12px rgba(0,0,0,.45); }
   .hero-meta { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 6px 0; color: var(--muted); font-size: .92rem; }
   .hero-meta li + li::before { content: "·"; color: var(--gold); margin: 0 12px; }
@@ -105,8 +105,9 @@
 
   /* El vino */
   .wine .wrap { display: grid; gap: 44px; grid-template-columns: 1fr; align-items: start; }
+  .wine .wrap > * { min-width: 0; }
   @media (min-width: 860px) { .wine .wrap { grid-template-columns: .85fr 1.15fr; } }
-  .wine .label { border-radius: 6px; box-shadow: 0 24px 50px -24px rgba(86,16,33,.4); }
+  .wine .label { width: auto; max-height: 960px; margin: 0 auto; mix-blend-mode: multiply; }
   .sheet { display: grid; gap: 0; margin-top: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
   .sheet div { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 14px 20px; border-top: 1px solid var(--line); }
   .sheet div:first-child { border-top: 0; }
@@ -238,7 +239,7 @@
       </ul>
     </div>
     <div class="hero-img">
-      <img src="img/etiqueta-frente.jpg" alt="Etiqueta de Alboré Vino Rosé con un racimo de uvas y viñedos, Trujillo, Perú" width="960" height="1280">    </div>
+      <img src="img/botella-frente.jpg" alt="Botella de Alboré Vino Rosé con su etiqueta: un racimo de uvas y viñedos, Trujillo, Perú" width="590" height="1415">    </div>
   </div>
 </header>
 
@@ -416,7 +417,7 @@
 
 <section class="wine" id="vino">
   <div class="wrap">
-    <img class="label reveal" src="img/etiqueta-detalle.jpg" alt="Contraetiqueta de Alboré con ingredientes, notas de cata y datos del producto" loading="lazy" width="960" height="1280">
+    <img class="label reveal" src="img/botella-atras.jpg" alt="Parte de atrás de la botella de Alboré con ingredientes, notas de cata y datos del producto" loading="lazy" width="590" height="1415">
     <div class="reveal">
       <div class="kicker">El vino</div>
       <h2>Alboré Vino Rosé</h2>
